@@ -1,0 +1,11 @@
+{
+ "TST": {
+  "slope": 0.3787748200313079,
+  "intercept": 207.03956148366387
+ },
+ "WASO": {
+  "slope": 0.7829543203258983,
+  "intercept": 69.69055567497692
+ },
+ "note": "B0 linear recalibration refitted from training set only (n=883), same call as fit_all in 08"
+}

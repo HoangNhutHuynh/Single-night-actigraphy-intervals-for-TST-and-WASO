@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Single-night wrist-actigraphy prediction intervals for PSG total sleep time and wake after sleep onset (MESA Sleep): analysis code"
+authors:
+  - family-names: Huynh
+    given-names: Hoang Nhut
+    affiliation: "Graduate Institute of Biomedical Engineering, National Chung Hsing University, Taiwan"
+repository-code: "[repository URL]"

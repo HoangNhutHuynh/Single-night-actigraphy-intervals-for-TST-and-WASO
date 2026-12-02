@@ -1,0 +1,1 @@
+The partition file `route2_split_v1.csv` contains NSRR participant identifiers and is not distributed here. Researchers with NSRR approval for MESA can request it from the author; `06_verify_split.py` checks it against the SHA-256 hash recorded in `FREEZE.md`.
