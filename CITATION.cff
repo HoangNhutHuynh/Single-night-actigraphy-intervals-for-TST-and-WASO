@@ -5,4 +5,7 @@ authors:
   - family-names: Huynh
     given-names: Hoang Nhut
     affiliation: "Graduate Institute of Biomedical Engineering, National Chung Hsing University, Taiwan"
-repository-code: "[repository URL]"
+repository-code: "https://github.com/HoangNhutHuynh/Single-night-actigraphy-intervals-for-TST-and-WASO"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-05"
