@@ -105,3 +105,66 @@ Kết quả: results/route2_supplement/addendum.json, TableS_subgroups_full.csv.
   - B2 cao nhất về WASO (0,886). Về TST, B1 cao hơn B2 (0,919), nên câu "B2 highest" trong rev1 sai một phần; đã sửa.
 - Dải coverage theo chủng tộc của năm phương pháp actigraphy là 0,850–0,950, xác nhận lại.
 - D2 (từ metrics.json): B4 − B1 ES −0,066 (−0,076 đến −0,057); B4 − B3 ES +0,124 (0,086 đến 0,161), Holm p 0,002.
+
+---
+
+# 18_review_descriptives.py — kết quả (2026-12-05; khai báo trong POSTHOC_LOG trước khi chạy, hash 6d90b1e3…aeb4)
+Output: results/route2_review/review_descriptives.json. Mô tả; không chọn lại mô hình.
+
+**A1 Khoảng giới hạn miền giá trị (chính, n = 528).** Cận dưới âm: B0 WASO 160, B1 TST 26 / WASO 333, B2 WASO 63, B3 WASO 327, B4 TST 14 / WASO 357, C0 WASO 4. Cắt tại 0 không đổi coverage (không PSG nào < 0); median width WASO: B1 223.0→209.0, B3 202.7→191.9, B4 210.5→201.9, B2 166.4→166.1; Winkler WASO B3 265.8→247.4, B1 328.8→306.8. Không phương pháp nào có khoảng ≤ 90 min (TST) hay ≤ 60 min (WASO) sau khi cắt. D2: cận trên vượt W ở TST B0 137, B1 207, B2 58, B3 232, B4 86, C0 82; dự đoán điểm TST + WASO > W: B0 63, B2 42, B3 13, C0 51, B1/B4 0; đích PSG không bao giờ vượt W.
+
+**A2 Coverage đồng thời (hai khoảng biên cùng trúng).** B0 436/528 = 0.826 [0.791, 0.856]; B1 0.839; B2 447/528 = 0.847 [0.813, 0.875]; B3 0.843; B4 0.860; C0 0.818 [0.783, 0.849]. Vùng chung (joint region) B0 0.903, B1 0.900, B3 0.907, B4 0.907.
+
+**A3 Miss từng đuôi (dưới / trên).** TST: B0 38/19, B1 10/33, B2 34/17, B3 38/19, B4 6/42, C0 39/13. WASO: B0 5/41, B1 24/26, B2 6/38, B3 10/29, B4 6/42, C0 20/40.
+
+**A4 Độ rộng.** B2 TST min 115.7, P10 159.0, median 203.4, P90 284.4, max 353.1; B2 WASO min 100.3, P10 125.9, median 166.4, P90 230.4. C0 WASO min 83.7. B0/B1/B3 gần hằng số. n ≤ tiêu chí = 0 cho mọi phương pháp/đích.
+
+**A5 Quy tắc khoảng.** B2 quyết định 4/528 (TST < 360, đúng 4/4) và 0/528 (WASO > 60); C0 0 và 0; B1 59 (acc 0.71) và 55 (0.87); B4 64 (0.72) và 16 (0.88). Logistic trực tiếp, giữ 10% tự tin nhất: acc TST 0.79, WASO 0.91; 50%: 0.74 / 0.78; 100%: 0.67 / 0.66.
+
+**A6 Sai số điểm.** MAE/RMSE TST: B0 53.04/68.49, B2 53.76/69.31, B3 54.15/70.06, C0 56.69/72.21, B1 63.34/87.09, B4 63.14/86.25. WASO: B3 45.31/60.26, B2 46.80/59.83, B0 47.11/62.24, C0 49.14/62.05, B4 53.48/71.05, B1 54.94/73.28. B2 − B0: TST width −10.6 [−14.5, −6.5], Winkler −11.3 [−30.1, 6.5], |err| +0.72 [−1.31, 2.77]; WASO width +0.34 [−3.0, 3.8], Winkler −31.5 [−55.8, −11.4], |err| −0.31 [−2.00, 1.46].
+
+**A7 D1 so với chính (coverage B2, McNemar chính xác).** TST 24 covered→missed, 15 missed→covered, p = 0.20; WASO 34 / 13, p = 0.0031.
+
+**A8 Coverage B2 theo tam phân vị (n ≈ 176 mỗi nhóm).** Cửa sổ 32–424.5 / 425–502 / 502.5–778.5 min: TST 0.893 / 0.938 / 0.880; WASO 0.927 / 0.932 / 0.891. Dự đoán WASO cao (110–172 min): TST coverage 0.875, median width TST 251.0. Không nhóm nào có Wilson CI loại trừ 0.90.
+
+**A9 Nhất quán đích D2.** Trong cửa sổ ≤ toàn đêm XML ở mọi đêm (TST 0/528, WASO 0/528 vượt). Trong cửa sổ > biến tóm tắt: TST 19, WASO 129 (khớp phản biện). Toàn đêm XML − biến tóm tắt: TST trung bình −0.20, |Δ| > 1 min ở 3 đêm (max 20.5); WASO trung bình +2.56, |Δ| > 5 min ở 21 đêm (max 174.5). Vậy chênh lệch đến từ khác biệt giữa biến tóm tắt NSRR và XML, không phải từ lỗi cắt cửa sổ.
+
+**A10.** Cửa sổ dự phòng 8 h: 0/1761.
+
+---
+
+# 19_beta_sweep_summary.py — kết quả (Train, dev OOF; 2026-12-05)
+Output: results/route2_review/beta_sweep_train.csv. ES của B4 theo β: 0 → 1.036; 0.01 → 1.024; 0.025 → 1.011; 0.05 → 1.000; 0.075 → 1.001; 0.1 → 1.012; 0.2 → 1.073; 0.3 → 1.130; 0.5 → 1.223; 1 → 1.405. Cực tiểu nằm bên trong lưới (β ≈ 0.05–0.075), khác β = 0.1 là 0.012. β = 0 (đối chứng âm, chỉ HMM tiên nghiệm) kém hơn β = 0.1, nên xác suất epoch có đóng góp nhỏ vào phân phối mức đêm của B4. Median width Train ở β = 0.05: TST 308.5, WASO 235.5 (B2: 206.2 / 171.4). β = 0.1 giữ nguyên như đã khoá.
+
+# 20_posthoc_review.py — kết quả (Test dùng lại, THĂM DÒ; khai báo trước, hash 64a91e04…eaaec; 7.0 phút)
+Output: results/route2_posthoc_review/review_posthoc.json.
+
+**C1.** Tái lập: chênh lệch tối đa giữa các cận khoảng và per_night đã lưu là 5.7e−14 phút cho cả 6 phương pháp.
+
+**C2 Mức danh nghĩa (coverage; median width TST / WASO).** B2: 50% → 0.439 [0.398, 0.482] / 0.517, 73.8 / 69.0; 80% → 0.782 / 0.792, 153.3 / 126.3; 90% → 0.903 / 0.917, 203.4 / 166.4; 95% → 0.949 / 0.955, 262.9 / 201.2. C0: 50% 78.0 / 69.1; 80% 161.8 / 135.6; 90% 230.2 / 167.1; 95% 274.3 / 208.3. Theo cam kết 3: ở mức 50%, median width TST của B2 là 73.8 min (≤ 90); WASO 69.0 (> 60). Coverage TST của B2 ở 50% thấp hơn danh nghĩa (CI loại trừ 0.50).
+
+**C3 Bootstrap Cal (2000).** B2 TST: q 23.2–41.6 (P2.5–P97.5), coverage Test 0.877–0.924, median width 188.1–225.0. B2 WASO: coverage 0.860–0.939, width 147.3–181.7. C0 WASO: coverage 0.848–0.911, 40% lần bootstrap < 0.88.
+
+**C4 CQR bất đối xứng (90%).** B2 TST 0.913, width 211.1, Winkler 284.3, miss dưới/trên 26/20; WASO 0.900, 177.6, 233.9, 29/24. C0 TST 0.909, 249.3; WASO 0.890, 183.3. Hai đuôi cân bằng hơn, width tăng 8–11 min (B2).
+
+**C5 PIT (10 ô, χ² p).** B0 TST p = 2e−5, WASO p = 0.62; B3 TST 1e−5, WASO 0.067; B1 và B4 hình chuông (phân phối quá rộng sau rescale): B1 TST 2e−26, WASO 2e−36; B4 TST 1e−36, WASO 1e−59 (B4 WASO 0 đêm ở ô thấp nhất).
+
+**C6 Baseline lồng nhau (90%; median width TST / WASO; Winkler TST / WASO).** R0 262.0 / 205.3; 341.8 / 261.2. R1 267.3 / 185.6; 356.3 / 263.2. R2 235.3 / 200.3; 310.3 / 260.8. R3 230.2 / 167.1; 310.0 / 250.5. R4 204.6 / 157.8; 290.7 / 234.1. R5 200.7 / 159.7; 286.7 / 229.3. R6 222.1 / 176.6; 297.2 / 248.0. B2 203.4 / 166.4; 288.6 / 241.0. Coverage mọi mô hình 0.883–0.915.
+Ghép cặp (Winkler, trung bình [95% CI]): R2 − R0 TST −31.6 [−58.2, −4.6]; R3 − R1 TST −46.3 [−65.4, −28.1]; R4 − R3 TST −19.3 [−38.4, −1.6], WASO −16.4 [−35.6, 3.4]; R5 − R4 TST −4.0 [−10.7, 2.2], WASO −4.8 [−11.5, 1.4]; B2 − R3 TST −21.4 [−41.7, −0.6], WASO −9.5 [−31.2, 11.6]; B2 − R5 TST 1.9 [−5.4, 9.3], WASO 11.7 [4.9, 19.0]; R6 − R2 TST −13.0 [−29.5, 3.2], WASO −12.7 [−29.1, 4.3]; B2 − R6 TST −8.6 [−24.4, 7.3], WASO −7.1 [−23.8, 9.2]. Width: R4 − R3 TST −22.3 [−25.9, −18.5]; B2 − R6 TST −14.0 [−17.7, −10.2], WASO −9.3 [−12.6, −6.1].
+
+**C7 Cửa sổ D3.** 0 trường hợp dự phòng; median 75% thời gian PSG nằm trong cửa sổ; 184/1761 (Test 51/528) đêm có < 50% PSG trong cửa sổ. B2: TST 0.900 [0.871, 0.922], width 201.3, Winkler 291.9; WASO 0.894, 156.3, 237.2. So với tái lập: B2 width TST −5.6 [−9.1, −2.1], WASO −8.2 [−10.6, −5.6]; Winkler TST +3.3 [−8.9, 18.5], WASO −3.7 [−17.1, 9.1]; McNemar TST 16/14 p = 0.86, WASO 26/14 p = 0.081. Cam kết 5 không kích hoạt (coverage trong [0.85, 0.95], width không tăng).
+
+**C8 Thiết kế giai thừa ES (Test; B4 − B1).** Không dịch, sàn chung (B4): B1 0.948, B4 0.974 (+0.025). Không dịch, sàn riêng: B1 0.978, B4 0.975 (−0.003). Dịch, sàn chung (C1a): 0.930 / 0.951 (+0.021). Dịch, sàn riêng (C1b): 0.964 / 0.949 (−0.015). B3 0.754 trong mọi ô. Theo cam kết: thứ hạng B1/B4 đảo chiều theo sàn chuẩn hoá, không kết luận về cấu trúc thời gian. (ES lấy mẫu con nmax = 1000 nên dao động Monte Carlo ≈ 0.001: B1 tái lập 0.947 so với 0.948 đã lưu.)
+
+**Kiểm tra cam kết 2.** Không biến thể 90% nào đạt ≤ 90 / ≤ 60 min: nhỏ nhất R5 TST 200.7, R4 WASO 157.8, D3 B2 201.3 / 156.3, C4 B2 211.1 / 177.6. Kết luận chính giữ nguyên.
+
+# 21_rev10_descriptives.py — kết quả (2026-12-05; khai báo trước khi chạy)
+Output: results/route2_review/rev10_descriptives.json.
+
+**E1 D3 theo tỉ lệ PSG trong cửa sổ.** < 0.5 (n = 51): B2 TST coverage 0.863 [0.743, 0.932], MAE 75.2, median width 231.4, Winkler 348.5; WASO 0.902 [0.790, 0.957], MAE 65.8, width 229.5, Winkler 346.2. ≥ 0.5 (n = 477): B2 TST 0.904 [0.874, 0.927], MAE 49.9, width 198.6, Winkler 285.8; WASO 0.893, MAE 44.0, width 151.0, Winkler 225.6. C0 < 0.5: TST 0.843, WASO 0.824 [0.697, 0.904]. Theo cam kết: CI của B2 ở nhóm < 0.5 vẫn chứa 0.90, nên không ghi "thấp hơn rõ"; báo mô tả rằng sai số và độ rộng lớn hơn ở nhóm này.
+
+**E2 D3 điểm phân phối chung.** ES B4 − B3 +0.230 [0.183, 0.279]; B4 − B1 −0.028 [−0.039, −0.018]. VS B4 − B3 +0.023 [−0.002, 0.048]; B4 − B1 −0.001 [−0.016, 0.014]. B4 − B3 về ES dương, nên câu kết luận về HMM (theo ES) giữ được.
+
+**E3 Khoảng rỗng.** 0 trong mọi per_night đã lưu (chính, D1, D2, D3, tái lập, sensitivity). Độ rộng nhỏ nhất: chính 83.7 (C0 WASO), D2 68.4.
+
+**E4 Khoảng hẹp nhất sau khi cắt tại 0 (6 phương pháp, phân tích chính).** TST 115.7 (B2); WASO 71.5 (B4). Không khoảng nào đạt tiêu chí.

@@ -70,3 +70,44 @@ Lý do: phản biện vòng 1 chỉ ra quy tắc "chọn một đoạn REST* gia
 ```
 10de55564b4356f5b287555d467943e788e3e601c96f386e799518d098f03823  16_supplement_addendum.py
 ```
+
+---
+
+# Bổ sung 2026-12-05 — phản biện Q1 (Major Revision), khai báo trước khi chạy
+
+## 18_review_descriptives.py (chỉ đọc output Test đã có; không fit mô hình)
+Khoảng giới hạn miền giá trị [max(0, L), U] (D2 thêm cận trên W) với coverage/width/Winkler; số dự đoán điểm D2 có TST + WASO > W; coverage đồng thời của hai khoảng biên và coverage vùng chung; miss từng đuôi; phân bố độ rộng và số khoảng đạt tiêu chí; quy tắc khoảng (số ca quyết định, độ chính xác, Wilson CI) và đường risk–coverage của xác suất logistic trực tiếp; MAE/RMSE; B2 − B0 ghép cặp (width, Winkler, |sai số|); McNemar D1 so với chính cho coverage B2; coverage B2 theo tam phân vị của biến có sẵn khi suy luận (độ dài cửa sổ, tỉ lệ epoch bất động, giá trị dự đoán); nhất quán đích D2 (TST/WASO toàn đêm từ cùng XML, cùng quy ước epoch); số ca dùng cửa sổ dự phòng 8 h. Mô tả, không có ngưỡng quyết định; không dùng để chọn lại mô hình. Đã chạy thử trên per_night giả trước khi khai báo.
+
+```
+6d90b1e3b0bdd0a76acfde2f011af81de6d8e8ce8cfe284fea18e4f741b0aeb4  18_review_descriptives.py
+```
+
+## 19_beta_sweep_summary.py (chỉ Train; không dùng Cal/Test)
+Quét β của B4 bằng chế độ dev của 08 (Train, OOF 5 fold): β ∈ {0, 0.01, 0.025, 0.05, 0.075} bổ sung cho {0.1, 0.2, 0.3, 0.5, 1}. β = 0 lấy mẫu từ HMM tiên nghiệm, không dùng dữ liệu. Mục đích: cho thấy β = 0.1 không phải điểm tối ưu được chọn từ Test; β đã khoá trong FREEZE và không đổi dù kết quả quét thế nào.
+
+```
+3bd5703576ac3f2c11bc5ce50cfae6e08baaac615dd184eb1da95304410b0d92  19_beta_sweep_summary.py
+```
+
+## 20_posthoc_review.py (dùng lại Test; THĂM DÒ; khai báo trước khi chạy, 2026-12-05)
+Đã chạy thử --smoke 120 (chỉ Train, chia giả 72/24/24): CQR viết lại tái lập đúng độ rộng B2/C0 của pipeline đóng băng ở mức 90% (khớp đến 3 chữ số thập phân).
+Nội dung: C1 tái lập phân tích chính; C2 B2/C0 ở mức danh nghĩa 50/80/90/95%; C3 bootstrap tập Cal cho lượng tử conformal; C4 CQR bất đối xứng; C5 PIT cho B0/B1/B3/B4; C6 baseline lồng nhau R0–R6 trong cùng khung CQR LightGBM-phân vị (R3 điền median Train, khác C0 gốc chỉ ở cách điền); C7 quy tắc cửa sổ D3 không dùng PSG (daybynoon của dòng bắt đầu PSG, gộp REST* cách nhau ≤ 60 min, lấy khối dài nhất; quy tắc cố định, không tinh chỉnh); C8 ô còn thiếu của thiết kế giai thừa sampler × dịch vị trí × sàn chuẩn hoá: B1 dùng sàn của chính nó, không dịch vị trí (các ô khác đã có ở mục 11). Diễn giải C8: nếu thứ tự ES của B1 và B4 đảo chiều giữa các ô, bài sẽ viết rằng thứ hạng B1/B4 phụ thuộc cách chuẩn hoá và không kết luận gì về cấu trúc thời gian.
+
+Diễn giải cam kết trước:
+1. Mọi kết quả 20 ghi là thăm dò, báo trong Supplement, không thay kết quả chính, không chọn lại mô hình.
+2. Kết luận chính ("khoảng 90% một đêm rộng hơn nhiều so với tiêu chí lâm sàng") bị coi là sai nếu có bất kỳ biến thể 90% nào (C4, C6 R0–R6, C7) đạt median width ≤ 90 min (TST) hoặc ≤ 60 min (WASO) với coverage Test ≥ 0.85. Khi đó bài phải nói rõ.
+3. C2: nếu ở mức 50% median width B2 vẫn > 90 min (TST), báo rằng độ rộng không phải do chọn mức 90%; nếu ≤ 90 min, báo con số đó, không diễn giải thêm.
+4. C6: báo phần thay đổi Winkler/width khi thêm từng khối đặc trưng, kèm CI; không gọi đó là "giá trị gia tăng lâm sàng".
+5. C7: nếu coverage B2 Test của D3 nằm ngoài [0.85, 0.95] hoặc width tăng > 20 min, báo D3 là giới hạn khi dùng ngoài phòng thí nghiệm.
+6. C1: chênh lệch tối đa so với per_night đã lưu được báo nguyên văn; khác 0 không làm đổi kết quả chính đã khoá.
+
+```
+64a91e040ff0fcfab4d806c3244250d6951efb0a58727c62fae49eb9922eaaec  20_posthoc_review.py
+```
+
+## 21_rev10_descriptives.py (chỉ đọc output Test đã lưu; khai báo trước khi chạy, 2026-12-05)
+Theo phản biện vòng 9: D3 theo nhóm tỉ lệ PSG trong cửa sổ (< 0.5, n ≈ 51 / ≥ 0.5) với coverage, MAE, median width, Winkler; ES/VS ghép cặp B4 − B3 và B4 − B1 trong D3; kiểm tra khoảng rỗng (lo > hi) trong mọi per_night đã lưu; khoảng hẹp nhất sau khi cắt tại 0. Mô tả, không có ngưỡng quyết định, không đổi kết quả nào đã báo cáo. Diễn giải cam kết trước: nếu nhóm < 0.5 có coverage B2 thấp hơn rõ (Wilson CI không chứa 0.90), bài ghi rằng hiệu năng gộp che giấu các đêm chọn sai khối nghỉ; nếu B4 − B3 về ES trong D3 không dương, câu kết luận về HMM phải đổi.
+
+```
+2658d9cb92ce0b823cff69fe54e850ff4ad5fd176d96f57438bdc7229fcae6ae  21_rev10_descriptives.py
+```
